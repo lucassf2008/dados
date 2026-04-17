@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Dado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h2>🎲 Simulador de Dado</h2>
+
+    <button onclick="rolarDado()">Rolar dado</button>
+
+    <p id="resultado">Resultado aqui</p>
+
+    <img id="imagem" width="100">
+
+    <h3>Histórico:</h3>
+    <ul id="historico"></ul>
+
+    <script>
+        function rolarDado() {
+
+            var numero = Math.floor(Math.random() * 6) + 1;
+
+            var cores = ["red", "blue", "green", "purple", "orange", "black"];
+
+            // nomes das imagens agora são D1, D2...
+            var imagens = [
+                "img/D1.png",
+                "img/D2.png",
+                "img/D3.png",
+                "img/D4.png",
+                "img/D5.png",
+                "img/D6.png"
+            ];
+
+            var texto = document.getElementById("resultado");
+            texto.innerHTML = "Número: " + numero;
+            texto.style.color = cores[numero - 1];
+
+            document.getElementById("imagem").src = imagens[numero - 1];
+
+            var lista = document.getElementById("historico");
+            lista.innerHTML += "<li>" + numero + "</li>";
+        }
+    </script>
+
+</body>
+</html>
